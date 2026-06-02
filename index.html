@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Contas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Olá, bem-vindo! 👋</h1>
+                <p>Aqui está o resumo das suas contas.</p>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn notification-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="icon-btn theme-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <span class="user-name">Administrador</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <button class="btn-primary" id="novaContaBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Nova Conta
+                </button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card summary-card">
+                <div class="card-icon icon-total">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Total do mês</span>
+                    <span class="card-value" id="totalMes">R$ 0,00</span>
+                    <span class="card-subtitle" id="totalContas">0 contas</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-paid">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Pago</span>
+                    <span class="card-value" id="totalPago">R$ 0,00</span>
+                    <span class="card-subtitle">5 contas</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-pending">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Pendente</span>
+                    <span class="card-value" id="totalPendente">R$ 0,00</span>
+                    <span class="card-badge badge-warning">Próximas a vencer</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-overdue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Atrasado</span>
+                    <span class="card-value card-value-danger" id="totalAtrasado">R$ 0,00</span>
+                    <span class="card-badge badge-danger">Vencidas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Section -->
+        <section class="middle-section">
+            <!-- Alerts -->
+            <div class="card alerts-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        Alertas de vencimento
+                    </div>
+                    <a href="#" class="link">Ver todos</a>
+                </div>
+                <div class="alerts-list">
+                    <div class="alert-item">
+                        <div class="alert-icon alert-icon-warning">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="alert-content">
+                            <span class="alert-title">Conta de Luz vence amanhã</span>
+                            <span class="alert-date">Vencimento: 21/05/2024</span>
+                        </div>
+                        <span class="alert-badge badge-yellow">Amanhã</span>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-icon-info">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="alert-content">
+                            <span class="alert-title">Internet vence em 2 dias</span>
+                            <span class="alert-date">Vencimento: 22/05/2024</span>
+                        </div>
+                        <span class="alert-badge badge-green">Em 2 dias</span>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-icon-danger">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="alert-content">
+                            <span class="alert-title">Cartão de Crédito está atrasado</span>
+                            <span class="alert-date">Vencimento: 15/05/2024</span>
+                        </div>
+                        <span class="alert-badge badge-red">Atrasado 5 dias</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <div class="card-title">Resumo do mês</div>
+                </div>
+                <div class="chart-container">
+                    <div class="donut-chart">
+                        <canvas id="donutChart" width="180" height="180"></canvas>
+                        <div class="chart-center">
+                            <span class="chart-label">Total</span>
+                            <span class="chart-value" id="graficoTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+    <span class="legend-dot dot-yellow"></span>
+    <span class="legend-label">Pendente</span>
+    <span class="legend-value" id="graficoPendente">
+    R$ 0,00 (0%)
+</span>
+</div>
+
+<div class="legend-item">
+    <span class="legend-dot dot-red"></span>
+    <span class="legend-label">Atrasado</span>
+    <span class="legend-value" id="graficoAtrasado">
+    R$ 0,00 (0%)
+</span>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="card category-card">
+                <div class="card-header">
+                    <div class="card-title">Por categoria</div>
+                    <select class="select-month">
+                        <option>Todas</option>
+                    </select>
+                </div>                  
+    <div class="category-list" id="listaCategorias">
+    </div>
+    </div>
+
+    </section>
+  
+        <!-- Table Section -->
+        <section class="table-section">
+            <div class="table-header">
+                <div class="tabs">
+    <button class="tab active" data-filter="all" id="tabTodas">
+        Todas (0)
+    </button>
+
+    <button class="tab" data-filter="pending" id="tabPendentes">
+        Pendentes (0)
+    </button>
+
+    <button class="tab" data-filter="overdue" id="tabAtrasadas">
+        Atrasadas (0)
+    </button>
+
+    <button class="tab" data-filter="paid" id="tabPagas">
+        Pagas (0)
+    </button>
+</div>
+                <div class="table-actions">
+                    <select class="select-category">
+                        <option>Todas as categorias</option>
+                        <option>Casa</option>
+                        <option>Serviços</option>
+                        <option>Cartão</option>
+                        <option>Educação</option>
+                        <option>Saúde</option>
+                        <option>Transporte</option>
+                        <option>Entretenimento</option>
+                    </select>
+                    <div class="search-box">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" placeholder="Buscar conta..." id="searchInput">
+                    </div>
+                    <button class="btn-filter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Filtros
+                    </button>
+                    <button class="btn-grid">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Vencimento</th>
+                            <th>Pagamento</th>
+                            <th>Forma de Pagamento</th>
+                            <th>Status</th>
+                            <th>Comprovante</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be inserted by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <div class="table-info">
+                    Mostrando 1 a 10 de 10 contas
+                </div>
+                <div class="recurring-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="m3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    <div class="recurring-text">
+                        <strong>Contas recorrentes ativas: 5</strong>
+                        <span>Próximas serão geradas automaticamente.</span>
+                    </div>
+                    <button class="btn-recurring">Gerenciar recorrentes</button>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" disabled>Anterior</button>
+                    <button class="page-btn page-active">1</button>
+                    <button class="page-btn">Próxima</button>
+                </div>
+            </div>
+        </section>
+    </div>
+<!-- Modal Nova Conta -->
+<div id="modalConta" class="modal">
+    <div class="modal-content">
+        <h2>Nova Conta</h2>
+
+        <input type="text" id="descricao" placeholder="Descrição">
+
+        <select id="categoria">
+            <option>Casa</option>
+            <option>Serviços</option>
+            <option>Cartão</option>
+            <option>Educação</option>
+            <option>Saúde</option>
+            <option>Transporte</option>
+            <option>Entretenimento</option>
+        </select>
+
+        <input type="number" id="valor" placeholder="Valor">
+
+        <input type="date" id="vencimento">
+
+        <select id="status">
+            <option value="pending">Pendente</option>
+            <option value="paid">Paga</option>
+            <option value="overdue">Atrasada</option>
+            <option value="recurring">Recorrente</option>
+        </select>
+
+        <select id="frequencia">
+            <option value="mensal">Mensal</option>
+            <option value="semanal">Semanal</option>
+            <option value="anual">Anual</option>
+        </select>
+
+        <div class="modal-buttons">
+            <button id="salvarConta">Salvar</button>
+            <button id="fecharModal">Cancelar</button>
+        </div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
