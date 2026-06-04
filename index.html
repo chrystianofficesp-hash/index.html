@@ -110,105 +110,83 @@
         <!-- Middle Section -->
         <section class="middle-section">
             <!-- Alerts -->
-            <div class="card alerts-card">
-                <div class="card-header">
-                    <div class="card-title">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                        </svg>
-                        Alertas de vencimento
-                    </div>
-                    <a href="#" class="link">Ver todos</a>
-                </div>
-                <div class="alerts-list">
-                    <div class="alert-item">
-                        <div class="alert-icon alert-icon-warning">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        <div class="alert-content">
-                            <span class="alert-title">Conta de Luz vence amanhã</span>
-                            <span class="alert-date">Vencimento: 21/05/2024</span>
-                        </div>
-                        <span class="alert-badge badge-yellow">Amanhã</span>
-                    </div>
-                    <div class="alert-item">
-                        <div class="alert-icon alert-icon-info">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        <div class="alert-content">
-                            <span class="alert-title">Internet vence em 2 dias</span>
-                            <span class="alert-date">Vencimento: 22/05/2024</span>
-                        </div>
-                        <span class="alert-badge badge-green">Em 2 dias</span>
-                    </div>
-                    <div class="alert-item">
-                        <div class="alert-icon alert-icon-danger">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                                <line x1="12" y1="9" x2="12" y2="13"></line>
-                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                            </svg>
-                        </div>
-                        <div class="alert-content">
-                            <span class="alert-title">Cartão de Crédito está atrasado</span>
-                            <span class="alert-date">Vencimento: 15/05/2024</span>
-                        </div>
-                        <span class="alert-badge badge-red">Atrasado 5 dias</span>
-                    </div>
-                </div>
-            </div>
+<div class="card alerts-card">
+    <div class="card-header">
+        <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            Alertas de vencimento
+        </div>
 
-            <!-- Chart -->
-            <div class="card chart-card">
-                <div class="card-header">
-                    <div class="card-title">Resumo do mês</div>
-                </div>
-                <div class="chart-container">
-                    <div class="donut-chart">
-                        <canvas id="donutChart" width="180" height="180"></canvas>
-                        <div class="chart-center">
-                            <span class="chart-label">Total</span>
-                            <span class="chart-value" id="graficoTotal">R$ 0,00</span>
-                        </div>
-                    </div>
-                    <div class="chart-legend">
-                        <div class="legend-item">
-    <span class="legend-dot dot-yellow"></span>
-    <span class="legend-label">Pendente</span>
-    <span class="legend-value" id="graficoPendente">
-    R$ 0,00 (0%)
-</span>
+        <a href="#" class="link">Ver todos</a>
+    </div>
+
+    <div class="alerts-list" id="listaAlertas">
+    </div>
 </div>
 
-<div class="legend-item">
-    <span class="legend-dot dot-red"></span>
-    <span class="legend-label">Atrasado</span>
-    <span class="legend-value" id="graficoAtrasado">
-    R$ 0,00 (0%)
-</span>
-</div>
-                    </div>
-                </div>
+<!-- Chart -->
+<div class="card chart-card">
+    <div class="card-header">
+        <div class="card-title">Resumo do mês</div>
+    </div>
+
+    <div class="chart-container">
+        <div class="donut-chart">
+            <canvas id="donutChart" width="180" height="180"></canvas>
+
+            <div class="chart-center">
+                <span class="chart-label">Total</span>
+                <span class="chart-value" id="graficoTotal">
+                    R$ 0,00
+                </span>
+            </div>
+        </div>
+
+        <div class="chart-legend">
+
+            <div class="legend-item">
+                <span class="legend-dot dot-green"></span>
+                <span class="legend-label">Pago</span>
+                <span class="legend-value" id="graficoPago">
+                    R$ 0,00 (0%)
+                </span>
             </div>
 
-            <!-- Category -->
-            <div class="card category-card">
-                <div class="card-header">
-                    <div class="card-title">Por categoria</div>
-                    <select class="select-month">
-                        <option>Todas</option>
-                    </select>
-                </div>                  
+            <div class="legend-item">
+                <span class="legend-dot dot-yellow"></span>
+                <span class="legend-label">Pendente</span>
+                <span class="legend-value" id="graficoPendente">
+                    R$ 0,00 (0%)
+                </span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot dot-red"></span>
+                <span class="legend-label">Atrasado</span>
+                <span class="legend-value" id="graficoAtrasado">
+                    R$ 0,00 (0%)
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Category -->
+<div class="card category-card">
+    <div class="card-header">
+        <div class="card-title">Por categoria</div>
+        <select class="select-month">
+            <option>Todas</option>
+        </select>
+    </div>
+
     <div class="category-list" id="listaCategorias">
     </div>
-    </div>
+</div>
 
     </section>
   

@@ -168,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
     drawDonutChart();
     atualizarContadores();
     atualizarCategorias();
+    atualizarAlertas();
     setupEventListeners();
 });
 
@@ -295,6 +296,7 @@ if(deleteBtn){
             drawDonutChart();
             atualizarContadores();
             atualizarCategorias();
+            atualizarAlertas();
 
         }
 
@@ -341,6 +343,11 @@ function drawDonutChart() {
 document.getElementById("graficoTotal").textContent =
     formatCurrency(total);
 
+const percentualPago =
+    total > 0
+        ? ((pago / total) * 100).toFixed(0)
+        : 0;
+
 const percentualPendente =
     total > 0
         ? ((pendente / total) * 100).toFixed(0)
@@ -350,6 +357,9 @@ const percentualAtrasado =
     total > 0
         ? ((atrasado / total) * 100).toFixed(0)
         : 0;
+
+document.getElementById("graficoPago").textContent =
+    `${formatCurrency(pago)} (${percentualPago}%)`;
 
 document.getElementById("graficoPendente").textContent =
     `${formatCurrency(pendente)} (${percentualPendente}%)`;
@@ -608,6 +618,7 @@ atualizarResumo();
 drawDonutChart();
 atualizarContadores();
 atualizarCategorias();
+atualizarAlertas();
 
 modalConta.style.display = "none";
 
@@ -749,4 +760,52 @@ function atualizarResumo() {
 
     document.getElementById("totalContas").textContent =
         `${billsData.length} contas`;
+}
+
+function atualizarAlertas() {
+
+    const lista =
+        document.getElementById("listaAlertas");
+
+    if (!lista) return;
+
+    lista.innerHTML = "";
+
+    const alertas = billsData.filter(
+        conta =>
+            conta.status === "pending" ||
+            conta.status === "overdue"
+    );
+
+    alertas.forEach(conta => {
+
+        const classe =
+            conta.status === "overdue"
+                ? "badge-red"
+                : "badge-yellow";
+
+        const texto =
+            conta.status === "overdue"
+                ? "Atrasada"
+                : "Pendente";
+
+        lista.innerHTML += `
+            <div class="alert-item">
+                <div class="alert-content">
+                    <span class="alert-title">
+                        ${conta.description}
+                    </span>
+
+                    <span class="alert-date">
+                        Vencimento: ${conta.dueDate}
+                    </span>
+                </div>
+
+                <span class="alert-badge ${classe}">
+                    ${texto}
+                </span>
+            </div>
+        `;
+    });
+
 }
